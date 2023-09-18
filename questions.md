@@ -184,14 +184,15 @@ En combinatoire, un *chemin de Motzkin* est un chemin de longueur `n` qu'on
 peut tracer sur une grille et qui respecte les contraintes suivantes:
 
 * Seulement 3 déplacements sont permis: en direction *nord-est* `(1,1)`, en
-  direction *est* `(1,0)` et en direction *sud-est* ` (1,-1)`;
+  direction *est* `(1,0)` et en direction *sud-est* `(1,-1)`;
 * Le chemin doit commencer au point `(0,0)`;
 * Le chemin doit terminer au point `(n,0)`;
 * Le chemin ne peut jamais passer sous le segment qui relie les points `(0,0)`
   et `(n,0)`.
 
 Par exemple, l'ensemble de tous les chemins de Motzkin de longueur `4` est
-illustré ci-bas:
+illustré ci-bas (tiré de la [page de Wikipedia sur les nombres de
+Motzkin](https://en.wikipedia.org/wiki/Motzkin_number)):
 
 ![Les 9 chemins de Motzkin de longueur
 4](https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Motzkin4.svg/1280px-Motzkin4.svg.png)
