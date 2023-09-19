@@ -57,7 +57,7 @@ Afin de compléter ce travail pratique, vous devez suivre les étapes suivantes:
 1. Créez un clone (*fork*) du [dépôt du
    projet](https://gitlab.info.uqam.ca/inf3135-aut2023/inf3135-aut2023-tp1).
 2. Assurez-vous que le dépôt soit privé, pour éviter le plagiat.
-3. Donnez accès à votre dépôt aux utilisateurs `blondin_al` et `dogny_s` en
+3. Donnez accès à votre dépôt aux utilisateurs `blondin_al` et `dogny_g` en
    mode `Developer`.
 4. Familiarisez-vous avec le contenu du dépôt, en étudiant chacun des fichiers.
 5. Commencez votre développement en versionnant fréquemment l'évolution de
@@ -77,7 +77,7 @@ département](https://gitlab.info.uqam.ca/). Votre dépôt devra se nommer
 `https://gitlab.info.uqam.ca/utilisateur/inf3135-aut2023-tp1`, où
 `utilisateur` doit être remplacé par votre code MS de l'UQAM ou par votre nom
 d'utilisateur. Il devra être **privé** et accessible seulement par vous et par
-les utilisateurs `blondin_al` et `dogny_s`.
+les utilisateurs `blondin_al` et `dogny_g`.
 
 Vous devez également installer les sous-modules Git permettant d'utiliser Bats.
 Pour cela, il suffit d'entrer la commande
@@ -161,6 +161,6 @@ puissiez vérifier ces points avant la remise.
 ## Remise
 
 La remise se fait automatiquement en ajoutant les utilisateurs `blondin_al` et
-`dogny_s` en mode *Developer*, vous n'avez rien de plus à faire. À moins
+`dogny_g` en mode *Developer*, vous n'avez rien de plus à faire. À moins
 d'indication contraire de votre part, ce sera le dernier (*commit*) disponible
 sur votre branche `master` qui sera considéré pour la correction.
