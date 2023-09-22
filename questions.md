@@ -142,7 +142,9 @@ la liste des mots cachés dans la grille. Le programme doit donc retrouver ces
 mots, puis afficher dans l'ordre (ligne par ligne, de gauche à droite) les
 lettres restantes, qui forment le mot caché `LINUX`.
 
-Afin de simplifier un peu le travail, vous pouvez faire les suppositions
+Vous pouvez consulter les règles habituelles des mots cachés sur
+[Wikipedia](https://fr.wikipedia.org/wiki/Mots_cach%C3%A9s). Par contre,
+afin de simplifier un peu votre travail, vous pouvez faire les suppositions
 suivantes:
 
 * Les grilles sont toujours carrées;
@@ -150,6 +152,10 @@ suivantes:
 * Chaque mot caché apparaît exactement une fois dans la grille;
 * Chaque mot caché peut apparaître à l'horizontale, à la verticale ou en
   diagonal, écrit à l'endroit ou à l'envers;
+* Les mots cachés ne sont jamais superposés dans la grille. Autrement dit, vous
+  pouvez prendre pour acquis qu'on ne biffera jamais deux fois la même lettre
+  (contrairement aux règles des mots croisés qui permettent d'utiliser
+  plusieurs fois la même lettre).
 * La grille fournie sur `stdin` a toujours un format valide: elle est carrée et
   ne contient que des lettres majuscules entre `A` et `Z`. Autrement dit, vous
   n'avez pas à valider si la grille est bel et bien carrée, ni si elle comprend
