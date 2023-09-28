@@ -7,7 +7,7 @@ Gnagnely Serge Dogny, chargés de cours au [département
 d'informatique](http://info.uqam.ca/), à l'[Université du Québec à
 Montréal](https://uqam.ca/).
 
-Le travail doit être remis au plus tard le **15 octobre à 23h59**. À partir de
+Le travail doit être remis au plus tard le **17 octobre à 23h59**. À partir de
 minuit, une pénalité de **2 points** par heure de retard sera appliquée.
 
 ## Objectifs pédagogiques
