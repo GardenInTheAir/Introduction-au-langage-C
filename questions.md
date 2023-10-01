@@ -184,6 +184,25 @@ les valeurs de retour. Le code contient peu ou pas de valeurs magiques.
 d) (4 points) Les *commits* faits pour résoudre cette question sont atomiques,
 avec des messages soignés et représentatifs des modifications apportées.
 
+**Suggestion**. Bien que ce ne soit pas obligatoire, une solution possible
+repose sur les déclarations suivantes, que vous pouvez utiliser et modifier
+à votre guise:
+
+```c
+// The maximum order of the grid
+#define MAX_ORDER 12
+
+// A grid
+struct Grid {
+  // The order of the grid
+  unsigned int order;
+  // The letters in the grid
+  char letters[MAX_ORDER][MAX_ORDER];
+  // Has the letter been picked?
+  bool picked[MAX_ORDER][MAX_ORDER];
+};
+```
+
 ## Question 4: Dessiner des chemins de Motzkin en SVG (40 points)
 
 En combinatoire, un *chemin de Motzkin* est un chemin de longueur `n` qu'on
@@ -285,3 +304,43 @@ les valeurs de retour. Le code contient peu ou pas de valeurs magiques.
 
 d) (5 points) Les *commits* faits pour résoudre cette question sont atomiques,
 avec des messages soignés et représentatifs des modifications apportées.
+
+**Suggestion**. Bien que ce ne soit pas obligatoire, une solution possible
+repose sur les déclarations suivantes, que vous pouvez utiliser et modifier
+à votre guise:
+
+```c
+// The usage string
+#define USAGE "NAME\n\
+    %s - draw a Motzkin path\n\
+\n\
+SYNOPSIS\n\
+    %s STEPS\n\
+\n\
+DESCRIPTION\n\
+    Draws the Motzkin path described by STEPS\n\
+    The allowed steps are\n\
+      r or R for a (1,0) step\n\
+      u or U for a (1,1) step\n\
+      d or D for a (1,-1) step\n"
+
+// A Motzkin step
+enum step {
+  // Moving right (east)
+  RIGHT,
+  // Moving up (north-east)
+  UP,
+  // Moving down (south-east)
+  DOWN
+};
+
+// A Motzkin path
+struct motzkin_path {
+  // The width of the Motzkin path
+  unsigned int width;
+  // The height of the Motzkin path
+  unsigned int height;
+  // The steps
+  enum step steps[MAX_WIDTH];
+};
+```
