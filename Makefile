@@ -4,7 +4,7 @@ bats = bats/bats-core/bin/bats
 
 all: factorial mystery hw motzkin
 
-test: test-mystery
+test: test-factorial test-mystery
 
 factorial: factorial.c
 	gcc -o $@ $<
@@ -18,5 +18,8 @@ hw: hw.c
 motzkin: motzkin.c
 	gcc -o $@ $<
 
-test-mystery: mystery
+test-factorial: factorial factorial.bats
+	$(bats) factorial.bats
+
+test-mystery: mystery mystery.bats
 	$(bats) mystery.bats
