@@ -4,7 +4,7 @@ bats = bats/bats-core/bin/bats
 # -----
 
 factorial: factorial.c
-	gcc -o $@ $<
+	gcc -o factorial factorial.c -Wall -Wextra
 
 mystery: mystery.c
 	gcc -o $@ $<
