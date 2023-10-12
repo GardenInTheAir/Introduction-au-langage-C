@@ -240,13 +240,21 @@ les déplacements sont interprétés comme suit:
 * `r` (*right*): déplacement en direction *est*.
 
 Par exemple, votre programme devrait produire un fichier similaire à
-[`motzkin.svg`](./motzkin.svg) si vous entrez la commande suivante:
+[`urudd.svg`](./urudd.svg) si vous entrez la commande suivante:
 
 ```sh
-$ ./motzkin urudd
+$ ./motzkin urudd > urudd.svg
 ```
 
-![Le chemin de Motzkin `urudd`](./motzkin.svg)
+![Le chemin de Motzkin `urudd`](./urudd.svg)
+
+Un deuxième exemple:
+
+```sh
+$ ./motzkin uuuuddddrr > uuuuddddrr.svg
+```
+
+permet de produire l'image [`uuuuddddrr.svg`](./uuuuddddrr.svg).
 
 Par ailleurs, contrairement à la question 3, vous devez valider les cas erronés
 dans ce programme. Plus spécifiquement, les cas d'erreur suivants doivent être
