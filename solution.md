@@ -27,7 +27,7 @@ expliquez pourquoi (supprimer ce paragraphe lors de la remise).
 Ce programme calcule le factoriel d'un nombre entré en paramètre. Pour compiler le programme, il faut :
 
 1. Ouvrir un terminal.
-2. Tapper la commande `git clone https://gitlab.info.uqam.ca/abdou.nour/inf3135-aut2023-tp1/`.
+2. Tapper la commande `git clone https://gitlab.info.uqam.ca/abdou.nour/inf3135-aut2023-tp1.git`.
 3. Entrer dans le repértoire `inf3135-aut2023-tp1` téléchargé avec la commande `cd inf3135-aut2023-tp1`.
 4. Tapper la commande `make factorial`.
 
