@@ -7,13 +7,13 @@ factorial: factorial.c
 	gcc -o factorial factorial.c -Wall -Wextra
 
 mystery: mystery.c
-	gcc -o $@ $<
+	gcc -o mystery mystery.c -Wall -Wextra
 
 hw: hw.c
-	gcc -o $@ $<
+	gcc -o hw hw.c -Wall -Wextra
 
 motzkin: motzkin.c
-	gcc -o $@ $<
+	gcc -o motzkin motzkin.c -Wall -Wextra
 
 # Test
 # ----

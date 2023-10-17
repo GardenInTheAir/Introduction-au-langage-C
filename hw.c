@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <string.h> 
-#include <ctype.h> // int isupper(c), int isspace(c)
+#include <ctype.h>
 
 #define MAX_ORDER 12
 
@@ -13,7 +13,6 @@ struct Grid {
 
 struct LookedUpWords {
 	char letters[50][MAX_ORDER];
-	//bool found[50][MAX_ORDER];
 };
 
 struct InfosWord {  
@@ -98,8 +97,6 @@ int findCountLookedUpWords(char stdinStorage[50][MAX_ORDER], int order) {
 	};
 	return lineCount;
 };
-
-
 
 void fillLookedUpWords (struct LookedUpWords *lookedUpWords, char stdinStorage[50][MAX_ORDER], int startCopyAt, int linesCount){
 	int fillAt = 0;
@@ -223,17 +220,14 @@ int searchLeftRight (struct Grid *grid, struct InfosWord *infosWord) {
 	for (unsigned int gridLine = 0; gridLine < grid->order; gridLine++) {
 		for (unsigned int gridCol = 0; gridCol <= (grid->order-wordLength); gridCol++) {
 			bool found = true;
-			
 			for (int i = 0; i < wordLength; i++) {
 				if (grid->letters[gridLine][gridCol+i] != infosWord->word[i]){
 					found = false;
 					break;
 				};
 			};
-			
 			if (found) {
 				eliminateWordSearchLine(grid,gridLine,gridCol,wordLength);
-				printf("Found left to right '%s' in grid at line %u, column %u\n", infosWord->word, gridLine, gridCol);
 				return 1;
 			};
 		};
@@ -252,17 +246,14 @@ int searchRightLeft (struct Grid *grid, struct InfosWord *infosWord) {
 	for (unsigned int gridLine = 0; gridLine < grid->order; gridLine++) {
 		for (int gridCol = (grid->order-1); gridCol >= (wordLength-1); gridCol--) {
 			bool found = true;
-			
 			for (int i = 0; i < wordLength; i++) {
 				if (grid->letters[gridLine][gridCol-i] != infosWord->word[i]){
 					found = false;
 					break;
 				};
 			};
-			
 			if (found) {
 				eliminateWordSearchLine(grid,gridLine,gridCol-wordLength+1,wordLength);
-				printf("Found right to left '%s' in grid at line %u, column %u\n", infosWord->word, gridLine, gridCol);
 				return 1;
 			};
 		};
@@ -281,17 +272,14 @@ int searchTopBottom(struct Grid *grid, struct InfosWord *infosWord) {
 	for (unsigned int gridCol = 0; gridCol < grid->order; gridCol++) {
 		for (unsigned int gridLine = 0; gridLine <= (grid->order-wordLength); gridLine++) {
 			bool found = true;
-			
 			for (int i = 0; i < wordLength; i++) {
 				if (grid->letters[gridLine+i][gridCol] != infosWord->word[i]){
 					found = false;
 					break;
 				};
 			};
-			
 			if (found) {
 				eliminateWordSearchColumn (grid, gridLine, gridCol, wordLength);
-				printf("Found top to bottom '%s' in grid at line %u, column %u\n", infosWord->word, gridLine, gridCol);
 				return 1;
 			};
 		};
@@ -310,17 +298,14 @@ int searchBottomTop (struct Grid *grid, struct InfosWord *infosWord) {
 	for (unsigned int gridCol = 0; gridCol < grid->order; gridCol++) {
 		for (int gridLine = (grid->order-1); gridLine >= (wordLength-1); gridLine--) {
 			bool found = true;
-			
 			for (int i = 0; i < wordLength; i++) {
 				if (grid->letters[gridLine-i][gridCol] != infosWord->word[i]){
 					found = false;
 					break;
 				};
 			};
-			
 			if (found) {
 				eliminateWordSearchColumn (grid, gridLine-wordLength+1, gridCol, wordLength);
-				printf("Found bottom to top '%s' in grid at line %u, column %u\n", infosWord->word, gridLine, gridCol);
 				return 1;
 			};
 		};
@@ -339,17 +324,14 @@ int searchDiagonalLeftDown (struct Grid *grid, struct InfosWord *infosWord) {
 	for (unsigned int gridLine = 0; gridLine <= (grid->order-wordLength); gridLine++) {
 		for (unsigned int gridCol = 0; gridCol <= (grid->order-wordLength); gridCol++) {
 			bool found = true;
-			
 			for (int i = 0; i < wordLength; i++) {
 				if (grid->letters[gridLine+i][gridCol+i] != infosWord->word[i]){
 					found = false;
 					break;
 				};
 			};
-			
 			if (found) {
 				eliminateWordLeftDiagonalDown(grid, gridLine, gridCol, wordLength);
-				printf("Found diagonal left down '%s' in grid at line %u, column %u\n", infosWord->word, gridLine, gridCol);
 				return 1;
 			};
 		};
@@ -368,17 +350,14 @@ int searchDiagonalRightDown (struct Grid *grid, struct InfosWord *infosWord) {
 	for (unsigned int gridLine = 0; gridLine <= (grid->order-wordLength); gridLine++) {
 		for (unsigned int gridCol = (wordLength-1); gridCol < grid->order; gridCol++) {
 			bool found = true;
-			
 			for (int i = 0; i < wordLength; i++) {
 				if (grid->letters[gridLine+i][gridCol-i] != infosWord->word[i]){
 					found = false;
 					break;
 				};
 			};
-			
 			if (found) {
 				eliminateWordRightDiagonalDown(grid, gridLine, gridCol, wordLength);
-				printf("Found diagonal right down '%s' in grid at line %u, column %u\n", infosWord->word, gridLine, gridCol);
 				return 1;
 			};
 		};
@@ -391,17 +370,14 @@ int searchDiagonalLeftUp (struct Grid *grid, struct InfosWord *infosWord) {
 	for (unsigned int gridLine = (wordLength-1); gridLine < grid->order; gridLine++) {
 		for (unsigned int gridCol = 0; gridCol <= (grid->order-wordLength); gridCol++) {
 			bool found = true;
-			
 			for (int i = 0; i < wordLength; i++) {
 				if (grid->letters[gridLine-i][gridCol+i] != infosWord->word[i]){
 					found = false;
 					break;
 				};
 			};
-			
 			if (found) {
 				eliminateWordLeftDiagonalUp(grid, gridLine, gridCol, wordLength);
-				printf("Found diagonal left up '%s' in grid at line %u, column %u\n", infosWord->word, gridLine, gridCol);
 				return 1;
 			};
 		};
@@ -414,17 +390,14 @@ int searchDiagonalRightUp (struct Grid *grid, struct InfosWord *infosWord) {
 	for (unsigned int gridLine = (wordLength-1); gridLine < grid->order; gridLine++) {
 		for (unsigned int gridCol = (wordLength-1); gridCol < grid->order; gridCol++) {
 			bool found = true;
-			
 			for (int i = 0; i < wordLength; i++) {
 				if (grid->letters[gridLine-i][gridCol-i] != infosWord->word[i]){
 					found = false;
 					break;
 				};
 			};
-			
 			if (found) {
 				eliminateWordRightDiagonalUp(grid, gridLine, gridCol, wordLength);
-				printf("Found diagonal right up '%s' in grid at line %u, column %u\n", infosWord->word, gridLine, gridCol);
 				return 1;
 			};
 		};
@@ -432,35 +405,25 @@ int searchDiagonalRightUp (struct Grid *grid, struct InfosWord *infosWord) {
 	return 0;
 };
 
-
-void showRemainingLetters(struct Grid *grid) {
-	printf("===> Le mot caché est : ");
-	for (unsigned int line = 0; line < grid->order; line++) {
-		for (unsigned int column = 0; column < grid->order; column++) {
-			if (grid->letters[line][column] != '-') {
-				printf("%c", grid->letters[line][column]);
-			};
-		};
-	};
-	printf("\n");
+int doAllKindOfSearch (struct Grid *grid, struct InfosWord *infosWord) {
+	int found = 0;
+	found += searchLeftRight(grid, infosWord);
+	found += searchRightLeft(grid, infosWord);
+	found += searchTopBottom(grid, infosWord);
+	found += searchBottomTop(grid, infosWord);
+	found += searchDiagonalLeftDown(grid, infosWord);
+	found += searchDiagonalRightDown(grid, infosWord);
+	found += searchDiagonalLeftUp(grid, infosWord);
+	found += searchDiagonalRightUp(grid, infosWord);
+	return found;
 };
 
-void searchWords (struct LookedUpWords *lookedUpWords, struct Grid *grid, struct InfosWord *infosWord, int countLookedUpWords) {
+void removeFoundLookedUpWords (struct LookedUpWords *lookedUpWords, struct Grid *grid, struct InfosWord *infosWord, int countLookedUpWords) {
 	int found = 0;
 	for (int line = 0; line < countLookedUpWords; line++) {
 		infosWord->length = getLengthWord(lookedUpWords,line);
 		infosWord->word = concatenateLetters(lookedUpWords, infosWord->length, line);
-		printf("lengthWord line %d = %d\n", line, infosWord->length);
-		printf("infosWord.word = %s\n", infosWord->word);
-		
-		found += searchLeftRight(grid, infosWord);
-		found += searchRightLeft(grid, infosWord);
-		found += searchTopBottom(grid, infosWord);
-		found += searchBottomTop(grid, infosWord);
-		found += searchDiagonalLeftDown(grid, infosWord);
-		found += searchDiagonalRightDown(grid, infosWord);
-		found += searchDiagonalLeftUp(grid, infosWord);
-		found += searchDiagonalRightUp(grid, infosWord);
+		found = doAllKindOfSearch(grid, infosWord);
 		if (found != 0) {
 			for (int column = 0; column < infosWord->length; column++) {
 				lookedUpWords->letters[line][column] = '-';
@@ -470,14 +433,16 @@ void searchWords (struct LookedUpWords *lookedUpWords, struct Grid *grid, struct
 	};
 };
 
-/*bool allWordsAreFound(struct LookedUpWords *lookedUpWords, int countLookedUpWords) {
-	for (int i = 0; i < countLookedUpWords; i++) {
-		if (lookedUpWords->letters[i][0] != '-') {
-			return false;
+void showRemainingLetters(struct Grid *grid) {
+	for (unsigned int line = 0; line < grid->order; line++) {
+		for (unsigned int column = 0; column < grid->order; column++) {
+			if (grid->letters[line][column] != '-') {
+				printf("%c", grid->letters[line][column]);
+			};
 		};
 	};
-	return true;
-};*/
+	printf("\n");
+};
 
 int main(void) {
 	struct Grid grid;
@@ -492,62 +457,15 @@ int main(void) {
 	
 	// fill the grid
 	setGridOrder(&grid, stdinStorage);
-	printf("grid order = %d\n", grid.order);
 	fillGrid(&grid, stdinStorage);
-	
-	// print grid
-	printf("Grid :\n");
-	for (int line = 0; line < MAX_ORDER; line++) {
-		printf("line %d :", line);
-		for (int column = 0; column < MAX_ORDER; column++) {
-			printf(" |%c|", grid.letters[line][column]);
-		};
-		printf("\t(line length (sizeof = %d && strlen = %d))\n", (int) sizeof(grid.letters[line]), (int) strlen(grid.letters[line]));
-	};
 	
 	// fill the lookedUpWords
 	countLookedUpWords = findCountLookedUpWords(stdinStorage, grid.order);
-	printf("count looked up words = %d\n", countLookedUpWords);
 	fillLookedUpWords(&lookedUpWords, stdinStorage, grid.order, countLookedUpWords);
 	
-	// print lookedUpWords
-	printf("Looked up words :\n");
-	for (int line = 0; line < 50; line++) {
-		printf("line %d :", line);
-		for (int column = 0; column < MAX_ORDER; column++) {
-			printf(" |%c|", lookedUpWords.letters[line][column]);
-		};
-		printf("\t(line length (sizeof = %d && strlen = %d))\n", (int) sizeof(lookedUpWords.letters[line]), (int) strlen(lookedUpWords.letters[line]));
-	};
-	
 	// take each line of the lookedUpWords list to looke it up in the grid
-	/*while (!allWordsAreFound(&lookedUpWords, countLookedUpWords)) {
-		searchWords(&lookedUpWords, &grid, &infosWord, countLookedUpWords);
-	};*/
-	searchWords(&lookedUpWords, &grid, &infosWord, countLookedUpWords);
+	removeFoundLookedUpWords(&lookedUpWords, &grid, &infosWord, countLookedUpWords);
 	showRemainingLetters(&grid);
-	
-	
-	
-	// print grid after elimination
-	printf("Grid after elimination :\n");
-	for (int line = 0; line < MAX_ORDER; line++) {
-		printf("line %d :", line);
-		for (int column = 0; column < MAX_ORDER; column++) {
-			printf(" |%c|", grid.letters[line][column]);
-		};
-		printf("\t(line length (sizeof = %d && strlen = %d))\n", (int) sizeof(grid.letters[line]), (int) strlen(grid.letters[line]));
-	};
-	
-	// print lookedUpWords after elimination
-	printf("Looked up words after elimination :\n");
-	for (int line = 0; line < 50; line++) {
-		printf("line %d :", line);
-		for (int column = 0; column < MAX_ORDER; column++) {
-			printf(" |%c|", lookedUpWords.letters[line][column]);
-		};
-		printf("\t(line length (sizeof = %d && strlen = %d))\n", (int) sizeof(lookedUpWords.letters[line]), (int) strlen(lookedUpWords.letters[line]));
-	};
 	
 	
 	return 0;
