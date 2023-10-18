@@ -2,3 +2,5 @@ factorial
 mystery
 hw
 motzkin
+*.out
+*.o

@@ -6,10 +6,6 @@ Nour Abdou (ABDN81590007)
 
 ## Vérifications et état du projet
 
-Indiquez tous les éléments qui ont été complétés dans la liste ci-bas en
-insérant un `X` entre les crochets. Si un élément n'a pas été complété,
-expliquez pourquoi (supprimer ce paragraphe lors de la remise).
-
 * [X] Le nom du dépôt GitLab est exactement `inf3135-aut2023-tp1`
 * [X] L'URL du dépôt GitLab est exactement (remplacer `utilisateur` par votre
   nom identifiant GitLab) `https://gitlab.info.uqam.ca/utilisateur/inf3135-aut2023-tp1`
