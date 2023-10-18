@@ -19,8 +19,8 @@ expliquez pourquoi (supprimer ce paragraphe lors de la remise).
   dépôt](https://gitlab.info.uqam.ca/inf3135-aut2023/inf3135-aut2023-tp1)
 * [X] Le dépôt GitLab est privé
 * [ ] Le dépôt contient au moins un fichier `.gitignore`.
-* [ ] Le fichier `Makefile` permet de compiler les solutions
-* [ ] Les sections incomplètes de ce fichier ont été complétées.
+* [X] Le fichier `Makefile` permet de compiler les solutions
+* [X] Les sections incomplètes de ce fichier ont été complétées.
 
 ## Solution de la question 1
 
@@ -63,7 +63,12 @@ error: The argument must be an integer between 0 and 20
 
 ## Solution de la question 2
 
-À compléter.
+1. Décrivez en une phrase ce que fait le programme `mystery`. Formulez votre réponse de façon précise.
+	> Ce programme lit des lignes de l'entrée standard jusqu'à la rencontre du fin d'entrée (Ctrl+D sur Linux), puis enlève les whitespaces (comme les tabulations, les espaces, les nouvelles lignes, etc.) qui s'y trouvent au début et à la fin de chaque ligne.
+2. Complétez le fichier `mystery.bats` avec des tests qui illustrent le fonctionnement du programme. Assurez-vous de couvrir une bonne diversité de scénarios (nombre d'arguments passés au programme, entrée ou non dans chacune des boucles `while` du programme, cas limites). Assurez-vous que la réponse en 1) est cohérente avec vos tests.
+	> Voir le fichier `mystery.bats`. J'ai mis des cas de tests d'utilisation comme des tests pour enlever des espaces et des tabulations, pour enlever des whitespaces au début seulement, à la fin seulement et aux deux places sans modifier le contenue de la phrase, etc. Je voulais mettre un test pour le cas où on dépasse le tampon alloué pour la ligne récuperée à l'entrée standard, mais je ne peut pas comparer son output dans un test, car dans le programme original, il n'y a pas de validation pour cette longueur.
+3. Réécrivez (factorisez) le programme afin qu'il soit plus facile à comprendre, en renommant les fonctions et les variables utilisées, en divisant la fonction `mystery` en plusieurs petites fonctions, en ajoutant des _docstrings_ qui expliquent les paramètres des fonctions, etc. Assurez-vous que les tests réussissent encore, quitte à en ajouter au besoin. Attention! le comportement du programme doit demeurer exactement le même qu'avant la réécriture du code.
+	> Voir le fichier `mystery.c` pour voir la nouvelle version réfactorisé du programme. J'ai séparé la fonction mystery en deux selon son rôle (suppression au début ou à la fin de la ligne) avec des noms significatifs, renommé les variables (p. ex. au lieu de char b[4096], j'ai mis char inputLine[4096]), etc.
 
 ## Solution de la question 3
 
